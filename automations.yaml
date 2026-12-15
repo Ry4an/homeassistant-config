@@ -1141,3 +1141,112 @@
       value: Ry4an {{ states('input_text.ry4an_last_location') }} at {{ now().strftime("%I:%M%p")
         }}
   mode: single
+- id: '1792877109882'
+  alias: Turn Off Attic Lights At Night
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id: light.attic_attic_lights
+    data: {}
+  mode: single
+- id: '1793049725003'
+  alias: Alert on Garage Smoke
+  description: ''
+  triggers:
+  - trigger: air_quality.smoke_detected
+    target:
+      entity_id: binary_sensor.garage_smoke_detector_smoke
+    options:
+      for: 00:00:00
+  conditions: []
+  actions:
+  - action: script.emergency_message
+    metadata: {}
+    data:
+      message: Smoke detected in the garage
+      title: Garage Fire!
+  mode: single
+- id: '1794594442256'
+  alias: Announce Open Pantry Door
+  description: ''
+  triggers:
+  - trigger: door.opened
+    target:
+      entity_id: binary_sensor.pantry_door_contact
+    options:
+      behavior: each
+      for:
+        hours: 0
+        minutes: 5
+        seconds: 0
+  conditions: []
+  actions:
+  - action: media_player.volume_mute
+    metadata: {}
+    target:
+      entity_id: media_player.kitchen_wifi
+    data:
+      is_volume_muted: false
+  - action: tts.cloud_say
+    metadata: {}
+    data:
+      cache: false
+      message: Pantry Door was left open
+      entity_id: media_player.kitchen_wifi
+  mode: single
+- id: '1794702623250'
+  alias: Turn Off Attic Lights When Unoccupied
+  description: ''
+  triggers:
+  - trigger: occupancy.cleared
+    target:
+      entity_id: binary_sensor.attic_presence_occupancy
+    options:
+      for:
+        hours: 0
+        minutes: 10
+        seconds: 0
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id: light.attic_attic_lights
+    data: {}
+  mode: single
+- id: '1796857391066'
+  alias: Turn on Christmas Tree in Morning
+  description: ''
+  triggers:
+  - trigger: time
+    at: 07:00:00
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.christmas_tree
+    data: {}
+  mode: single
+- id: '1797012532573'
+  alias: Turn on Vent Fan During Showers
+  description: ''
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.kid_bathroom_kid_bath_climate_change_in_kid_bathroom_humidity
+    above: 5
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.kid_bathroom_fan
+    data: {}
+  mode: single

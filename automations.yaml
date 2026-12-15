@@ -929,14 +929,26 @@
       entity_id: binary_sensor.catio_door_vibration
     options:
       behavior: each
-      for: 00:00:00
-  conditions: []
+      for:
+        hours: 0
+        minutes: 0
+        seconds: 1
+  conditions:
+  - condition: template
+    value_template: '{{ not (d1_recent or d2_recent) }}'
   actions:
   - action: counter.increment
     metadata: {}
     target:
       entity_id: counter.catio_openings
     data: {}
+  variables:
+    d1_state: '{{ states(''binary_sensor.mudroom_door'') }}'
+    d2_state: '{{ states(''binary_sensor.front_door'') }}'
+    d1_recent: '{{ (as_timestamp(now()) - as_timestamp(states.binary_sensor.mudroom_door.last_changed))
+      <= 5 }}'
+    d2_recent: '{{ (as_timestamp(now()) - as_timestamp(states.binary_sensor.front_door.last_changed))
+      <= 5 }}'
   mode: single
 - id: '1785071313857'
   alias: Notify on Vault Door Opened
@@ -1004,12 +1016,10 @@
   alias: Announce Cat Door
   description: ''
   triggers:
-  - trigger: door.opened
+  - trigger: counter.incremented
     target:
-      entity_id: binary_sensor.catio_door_vibration
-    options:
-      behavior: each
-      for: 00:00:00
+      entity_id: counter.catio_openings
+    options: {}
   conditions:
   - condition: schedule.is_off
     target:

@@ -101,3 +101,17 @@ devices:
     friendly_name: Safe Door
   '0xa4c138127f80ffff':
     friendly_name: Mailbox Door
+  '0xa4c138a6b2856f48':
+    friendly_name: Garage Smoke Detector
+  '0xa4c138215543ffff':
+    friendly_name: Pantry Door
+  '0x70d07efffee96202':
+    friendly_name: Kid Bath Climate
+  '0x70d07efffee98b64':
+    friendly_name: Primary Bath Climate
+  '0x8c73dafffef5f3fa':
+    friendly_name: Attic Presence
+  '0xc02cedfffef0c793':
+    friendly_name: Kid Bathroom Fan
+  '0xffffb40e060bf88b':
+    friendly_name: Garage Opener Automation Power

@@ -552,7 +552,7 @@
         message: Garage has been open for 10 minutes.
   mode: single
 - id: '1757704720973'
-  alias: Turn of Basement Stairs Light after duration
+  alias: Turn off Basement Stairs Light after duration
   description: ''
   triggers:
   - trigger: state
@@ -737,7 +737,7 @@
       title: Air sensor disconnected
   mode: single
 - id: '1765902087883'
-  alias: Turn of Christmas Tree at 1am
+  alias: Turn off Christmas Tree at 1am
   description: ''
   triggers:
   - trigger: time
@@ -854,7 +854,7 @@
       option: RUNNING
   mode: single
 - id: '1773498127628'
-  alias: Sump  Pump Running
+  alias: Sump Pump Running
   description: ''
   triggers:
   - trigger: numeric_state

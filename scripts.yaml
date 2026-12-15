@@ -81,6 +81,9 @@ emergency_message:
       name: Title
       description: The title of the message
       default: Something urgent is happening!
+  variables:
+    title: "{{ title | default('Something urgent is happening!') }}"
+  mode: queued
   alias: Emergency Message
   description: For sending loud messages of big problems.
   icon: mdi:bullhorn

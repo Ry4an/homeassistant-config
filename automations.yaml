@@ -507,10 +507,49 @@
       seconds: 0
   conditions: []
   actions:
-  - action: notify.all_devices
-    metadata: {}
-    data:
-      message: Garage has been open for 10 minutes.
+  - sequence:
+    - action: switch.turn_off
+      metadata: {}
+      target:
+        entity_id: switch.garage_opener_automation_power
+      data: {}
+    - delay:
+        hours: 0
+        minutes: 0
+        seconds: 5
+        milliseconds: 0
+    - action: switch.turn_on
+      metadata: {}
+      target:
+        entity_id: switch.garage_opener_automation_power
+      data: {}
+    - delay:
+        hours: 0
+        minutes: 0
+        seconds: 5
+        milliseconds: 0
+    - condition: state
+      state:
+      - 'on'
+      entity_id: binary_sensor.garage_door_opener_garage_door_contact
+    - action: switch.toggle
+      metadata: {}
+      target:
+        entity_id: switch.garage_door_opener_trigger
+      data: {}
+    - delay:
+        hours: 0
+        minutes: 0
+        seconds: 30
+        milliseconds: 0
+    - condition: state
+      state:
+      - 'on'
+      entity_id: binary_sensor.garage_door_opener_garage_door_contact
+    - action: notify.all_devices
+      metadata: {}
+      data:
+        message: Garage has been open for 10 minutes.
   mode: single
 - id: '1757704720973'
   alias: Turn of Basement Stairs Light after duration
